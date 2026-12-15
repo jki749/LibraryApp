@@ -150,7 +150,7 @@ class LibraryApp(tk.Tk):
         
         tk.Label(toolbar, text="Поиск:").pack(side=tk.LEFT, padx=(15, 2))
         self.search_cat_var = tk.StringVar()
-        self.search_cat_var.trace("w", lambda *a: self._load_catalog_data())
+        self.search_cat_var.trace_add("write", lambda *a: self._load_catalog_data())
         tk.Entry(toolbar, textvariable=self.search_cat_var, width=20).pack(side=tk.LEFT, padx=2)
         
         tk.Label(toolbar, text="Фильтр:").pack(side=tk.LEFT, padx=(15, 2))
@@ -287,7 +287,7 @@ class LibraryApp(tk.Tk):
         
         tk.Label(toolbar, text="Поиск (назв/автор/инв):").pack(side=tk.LEFT, padx=(5, 2))
         self.search_inv_var = tk.StringVar()
-        self.search_inv_var.trace("w", lambda *a: self._load_inventory_data())
+        self.search_inv_var.trace_add("write", lambda *a: self._load_inventory_data())
         tk.Entry(toolbar, textvariable=self.search_inv_var, width=30).pack(side=tk.LEFT, padx=2)
 
         cols = ("id", "type", "inv", "title", "status", "holder", "act", "actions")
